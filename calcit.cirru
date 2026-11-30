@@ -84,7 +84,7 @@
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
         'reload! $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defn reload! ()
-            if (nil? build-errors)
+            if (js-nullish? build-errors)
               do (remove-watch! *reel :changes) (clear-cache!)
                 add-watch! *reel :changes $ fn (reel prev)
                   hint-fn $ Fn (typed/State docs-workflow.schema/Op docs-workflow.schema/Store) (typed/State docs-workflow.schema/Op docs-workflow.schema/Store) (-> Unit)

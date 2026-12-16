@@ -155,7 +155,7 @@
           :schema $ quote $ List docs-schema/DocNode
         'load-doc $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defmacro load-doc (filename)
-            read-file $ str |docs/ filename
+            quasiquote $ include-text $ ~ (str |docs/ filename)
           :examples $ []
           :schema $ quote $ Macro Syntax
             -> $ Expr String

@@ -50,7 +50,7 @@
             render-app!
             listen-devtools-toggle! |k $ fn () $ on-control! (typed/Control :toggle)
             browser/add-event-listener! |beforeunload $ fn (event)
-              hint-fn $ Fn browser/EventHost $ -> Unit
+              fn-type $ Fn browser/EventHost $ -> Unit
               persist-storage!
             browser/set-interval! persist-storage! 60000
             ; let

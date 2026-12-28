@@ -3,8 +3,8 @@
   :about "|Machine-generated snapshot. Do not edit directly — changes will be overwritten. Use `calcit query` to inspect and `calcit edit`/`calcit tree` to modify. Run `calcit docs agents --contract` before mutations; use `--full` for first orientation or changed contract digest. Manual edits must follow format and schema conventions, then run `calcit edit format`."
   :package |app
   :entries $ {} $ :default
-    {} (:init-fn 'app.main/main!) (:mode :js) (:reload-fn 'app.main/reload!) (:target :browser)
-      :modules $ [] |respo.calcit/ |respo-ui.calcit/ |respo-markdown.calcit/ |reel.calcit/ |respo-router.calcit/ |alerts.calcit/ |docs-workflow/
+    {} (:init-fn 'app.main/main!) (:reload-fn 'app.main/reload!) (:target :browser)
+      :modules $ []
       :type-slots $ {} $ :dispatch-op 'docs-workflow.schema/Op
   :files $ {}
     'app.config $ %{} 'FileEntry
@@ -45,7 +45,7 @@
             render-app!
             listen-devtools-toggle! |k $ fn () $ on-control! (typed/Control :toggle)
             browser/add-event-listener! |beforeunload $ fn (event)
-              fn-type $ Fn browser/EventHost $ -> Unit
+              fn-type $ Fn browser/EventHost (-> Unit) (:features :io :state)
               persist-storage!
             browser/set-interval! persist-storage! 60000
             ; let
@@ -145,7 +145,6 @@
             quasiquote $ include-text $ ~ (str |docs/ filename)
           :schema $ quote $ Macro Syntax
             -> $ Expr String
-            :capabilities :fs-read
         'store $ %{} 'CodeEntry
           :code $ quote $ def store
             docs-schema/Store :states $ {} $ :cursor ([])
